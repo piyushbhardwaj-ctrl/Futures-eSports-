@@ -1,0 +1,6 @@
+{
+  "name": "Futures Esports",
+  "description": "FUTURES ESPORTS — PLAY. COMPETE. CONQUER. eSports tournament management platform with live tournaments, squad registration, match rooms, leaderboards, and admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

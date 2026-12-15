@@ -1,0 +1,509 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted administrator access entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Admin UID" },
+        "email": { "type": "string", "description": "Admin email" },
+        "grantedBy": { "type": "string", "description": "Granting admin UID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player account profile, gaming IDs, and verified statistics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "avatarKey": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "gamingIds": { "type": "object" },
+        "tournamentsJoined": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "rankingPoints": { "type": "integer" },
+        "achievements": { "type": "array" },
+        "rememberQuickLogin": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "role": { "type": "string", "enum": ["player", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "username", "email", "status", "role", "createdAt", "updatedAt"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Supported competitive eSports title with maps and modes.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "shortCode": { "type": "string" },
+        "genre": { "type": "string" },
+        "bannerKey": { "type": "string" },
+        "maps": { "type": "array" },
+        "modes": { "type": "array" },
+        "active": { "type": "boolean" },
+        "popularityOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "shortCode", "genre", "bannerKey", "active", "popularityOrder", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "eSports tournament listing with slots, rules, and non-cash point rewards.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "tournamentCode": { "type": "string" },
+        "gameId": { "type": "string" },
+        "gameName": { "type": "string" },
+        "bannerKey": { "type": "string" },
+        "description": { "type": "string" },
+        "rules": { "type": "string" },
+        "entryRequirements": { "type": "string" },
+        "organizerName": { "type": "string" },
+        "prizePoolPoints": { "type": "integer" },
+        "perKillPoints": { "type": "integer" },
+        "placementPointsMap": { "type": "object" },
+        "prizeDistribution": { "type": "array" },
+        "entryFeePoints": { "type": "integer" },
+        "monetaryEnabled": { "type": "boolean" },
+        "tournamentType": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "perspective": { "type": "string", "enum": ["TPP", "FPP"] },
+        "mapName": { "type": "string" },
+        "mode": { "type": "string" },
+        "totalSlots": { "type": "integer" },
+        "registeredCount": { "type": "integer" },
+        "startTimeMillis": { "type": "integer" },
+        "registrationDeadlineMillis": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OPEN", "ALMOST_FULL", "CLOSED", "LIVE", "COMPLETED", "CANCELLED"] },
+        "manualApproval": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "tournamentCode", "gameId", "gameName", "tournamentType", "perspective", "mapName", "totalSlots", "registeredCount", "status", "published", "createdAt", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Legacy player or squad registration record for a tournament.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "gameName": { "type": "string" },
+        "userId": { "type": "string" },
+        "playerUsername": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "inGameId": { "type": "string" },
+        "tournamentType": { "type": "string" },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "squadMembers": { "type": "array" },
+        "memberUids": { "type": "array" },
+        "slotNumber": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "CANCELLED"] },
+        "startTimeMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "userId", "playerUsername", "inGameName", "inGameId", "memberUids", "status", "createdAt", "updatedAt"]
+    },
+    "PlayerRegistration": {
+      "title": "PlayerRegistration",
+      "description": "Open individual player registration for Solo, Duo, and Squad tournaments without team creation requirement.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "gameName": { "type": "string" },
+        "userId": { "type": "string" },
+        "playerUsername": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "inGameId": { "type": "string" },
+        "tournamentType": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "slotNumber": { "type": "integer" },
+        "allocationId": { "type": "string" },
+        "assignedTeamNumber": { "type": "integer" },
+        "assignedTeamName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "CANCELLED"] },
+        "startTimeMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "gameName", "userId", "playerUsername", "inGameName", "inGameId", "tournamentType", "slotNumber", "status", "startTimeMillis", "createdAt", "updatedAt"]
+    },
+    "PlayerAllocation": {
+      "title": "PlayerAllocation",
+      "description": "Admin-managed Duo pair (2 players) or Squad (4 players) team allocation.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "gameName": { "type": "string" },
+        "tournamentType": { "type": "string", "enum": ["DUO", "SQUAD"] },
+        "matchNumber": { "type": "integer" },
+        "teamNumber": { "type": "integer" },
+        "teamName": { "type": "string" },
+        "playerUids": { "type": "array" },
+        "playerSummaries": { "type": "array" },
+        "wins": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "tournamentPoints": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "gameName", "tournamentType", "matchNumber", "teamNumber", "teamName", "playerUids", "playerSummaries", "createdAt", "updatedAt"]
+    },
+    "MatchAssignment": {
+      "title": "MatchAssignment",
+      "description": "Per-player match assignment showing assigned Duo partner or Squad, schedule, and match link.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "gameName": { "type": "string" },
+        "tournamentType": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "matchId": { "type": "string" },
+        "matchNumber": { "type": "integer" },
+        "mapName": { "type": "string" },
+        "matchStartTimeMillis": { "type": "integer" },
+        "userId": { "type": "string" },
+        "playerUsername": { "type": "string" },
+        "inGameName": { "type": "string" },
+        "inGameId": { "type": "string" },
+        "allocationId": { "type": "string" },
+        "teamNumber": { "type": "integer" },
+        "teamName": { "type": "string" },
+        "teammateUids": { "type": "array" },
+        "teammateLabels": { "type": "array" },
+        "status": { "type": "string", "enum": ["ASSIGNED", "ROOM_READY", "LIVE", "COMPLETED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "gameName", "tournamentType", "matchNumber", "mapName", "matchStartTimeMillis", "userId", "playerUsername", "inGameName", "inGameId", "teamNumber", "teamName", "teammateUids", "status", "createdAt", "updatedAt"]
+    },
+    "TournamentResult": {
+      "title": "TournamentResult",
+      "description": "Admin-uploaded tournament match result entry (Draft or Published) with BGMI placement and kill points.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "gameName": { "type": "string" },
+        "matchNumber": { "type": "integer" },
+        "category": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "mapName": { "type": "string" },
+        "matchDateMillis": { "type": "integer" },
+        "playerUid": { "type": "string" },
+        "playerName": { "type": "string" },
+        "teamName": { "type": "string" },
+        "allocationId": { "type": "string" },
+        "inGameId": { "type": "string" },
+        "rank": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "placementPoints": { "type": "integer" },
+        "killPoints": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "screenshotData": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED"] },
+        "uploadedBy": { "type": "string" },
+        "uploadedByEmail": { "type": "string" },
+        "auditSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "gameName", "matchNumber", "category", "mapName", "matchDateMillis", "playerName", "inGameId", "rank", "kills", "placementPoints", "killPoints", "totalPoints", "status", "uploadedBy", "createdAt", "updatedAt"]
+    },
+    "PublishedResult": {
+      "title": "PublishedResult",
+      "description": "Official published tournament match results visible to players.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "gameName": { "type": "string" },
+        "matchNumber": { "type": "integer" },
+        "category": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD"] },
+        "mapName": { "type": "string" },
+        "matchDateMillis": { "type": "integer" },
+        "playerUid": { "type": "string" },
+        "playerName": { "type": "string" },
+        "teamName": { "type": "string" },
+        "allocationId": { "type": "string" },
+        "inGameId": { "type": "string" },
+        "rank": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "placementPoints": { "type": "integer" },
+        "killPoints": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "screenshotData": { "type": "string" },
+        "publishedBy": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "gameName", "matchNumber", "category", "mapName", "matchDateMillis", "playerName", "inGameId", "rank", "kills", "placementPoints", "killPoints", "totalPoints", "publishedBy", "publishedAt", "updatedAt"]
+    },
+    "ResultAuditLog": {
+      "title": "ResultAuditLog",
+      "description": "Immutable admin audit trail for result draft uploads, edits, publishing, and deletions.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "tournamentId": { "type": "string" },
+        "matchNumber": { "type": "integer" },
+        "resultId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "tournamentId", "matchNumber", "resultId", "summary", "createdAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Competitive team/squad with captain, members, invitations, and stats.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tag": { "type": "string" },
+        "description": { "type": "string" },
+        "logoKey": { "type": "string" },
+        "logoData": { "type": "string" },
+        "captainUid": { "type": "string" },
+        "captainName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "array" },
+        "invitedUids": { "type": "array" },
+        "wins": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "tournamentPoints": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "publicVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tag", "captainUid", "captainName", "memberUids", "publicVisible", "createdAt", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Tournament match schedule and eligible participant list.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "gameName": { "type": "string" },
+        "mapName": { "type": "string" },
+        "perspective": { "type": "string" },
+        "matchNumber": { "type": "integer" },
+        "credentialsReleased": { "type": "boolean" },
+        "credentialsReleaseTimeMillis": { "type": "integer" },
+        "matchStartTimeMillis": { "type": "integer" },
+        "status": { "type": "string", "enum": ["SCHEDULED", "ROOM_READY", "LIVE", "COMPLETED"] },
+        "eligibleUids": { "type": "array" },
+        "registeredTeamNames": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "tournamentTitle", "matchNumber", "status", "eligibleUids", "createdAt", "updatedAt"]
+    },
+    "MatchCredentials": {
+      "title": "MatchCredentials",
+      "description": "Gated room ID and password revealed only to eligible participants after release time.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "eligibleUids": { "type": "array" },
+        "releaseTimeMillis": { "type": "integer" },
+        "released": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "roomPassword", "eligibleUids", "releaseTimeMillis", "released", "updatedAt"]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Submitted match placement, kills, and screenshot pending admin verification.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "gameName": { "type": "string" },
+        "userId": { "type": "string" },
+        "playerUsername": { "type": "string" },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "placement": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "calculatedPoints": { "type": "integer" },
+        "screenshotData": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "DISPUTED"] },
+        "adminNotes": { "type": "string" },
+        "disputeReason": { "type": "string" },
+        "verifiedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "tournamentId", "userId", "placement", "kills", "calculatedPoints", "status", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Verified public player ranking stats without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "avatarKey": { "type": "string" },
+        "primaryGame": { "type": "string" },
+        "wins": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "matchPoints": { "type": "integer" },
+        "tournamentPoints": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "recentForm": { "type": "string" },
+        "publicVisible": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "wins", "totalKills", "matchPoints", "tournamentPoints", "publicVisible", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification for registrations, room access, invites, and results.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "relatedId": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "readFlag", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide tournament or feature announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "published", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit record for verification, score corrections, and moderation.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetCollection": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Authoritative admin role lookup documents."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player accounts and verified stats."
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/Game" },
+      "description": "Supported competitive games catalog."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Tournament listings and slot tracking."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Legacy deterministic tournament registrations ({tournamentId}_{userId})."
+    },
+    "/playerRegistrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/PlayerRegistration" },
+      "description": "Open individual player registrations ({tournamentId}_{userId})."
+    },
+    "/playerAllocations/{allocationId}": {
+      "schema": { "$ref": "#/entities/PlayerAllocation" },
+      "description": "Admin-created Duo pairs and Squad groups."
+    },
+    "/matchAssignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/MatchAssignment" },
+      "description": "Per-player match schedule and assigned Duo/Squad teammates."
+    },
+    "/tournamentResults/{resultId}": {
+      "schema": { "$ref": "#/entities/TournamentResult" },
+      "description": "Admin-managed draft and published BGMI/tournament match results."
+    },
+    "/publishedResults/{resultId}": {
+      "schema": { "$ref": "#/entities/PublishedResult" },
+      "description": "Official published tournament results visible to all signed-in players."
+    },
+    "/resultAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ResultAuditLog" },
+      "description": "Immutable audit log for admin result uploads, edits, and publishing."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Competitive squads and team rosters."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Match schedules and eligible participant lists."
+    },
+    "/matches/{matchId}/credentials/{credId}": {
+      "schema": { "$ref": "#/entities/MatchCredentials" },
+      "description": "Time-gated room ID and password credentials."
+    },
+    "/matchResults/{resultId}": {
+      "schema": { "$ref": "#/entities/MatchResult" },
+      "description": "Player-submitted match scores and screenshots awaiting verification."
+    },
+    "/leaderboards/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public verified player ranking records."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User-scoped in-app notifications."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Official platform announcements."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin action audit trail."
+    }
+  }
+}

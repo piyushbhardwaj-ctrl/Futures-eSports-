@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Futures Esports</string>
+    <string name="brand_name">FUTURES ESPORTS</string>
+    <string name="brand_tagline">PLAY. COMPETE. CONQUER.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tournaments">Tournaments</string>
+    <string name="nav_matches">My Matches</string>
+    <string name="nav_leaderboard">Leaderboard</string>
+    <string name="nav_profile">Profile</string>
+    <string name="non_cash_notice">Non-cash competitive points &amp; achievements only. Real-money fees and cash payouts are disabled.</string>
+</resources>
